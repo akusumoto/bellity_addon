@@ -8,6 +8,7 @@ Current feature specifications:
 
 | Feature | ID | Category | Status | Details |
 |---|---|---|---|---|
+| Tairyoku Kaifuku | `bellity:tairyoku_kaifuku` | Food | Implemented; device verification pending | [tairyoku_kaifuku.md](tairyoku_kaifuku.md) |
 | Bellity Sword | `bellity:bellity_sword` | Sword | Implemented | [bellity_sword.md](bellity_sword.md) |
 | Slightly Netherite Axe | `bellity:noboru_netherite_axe` | Axe | Implemented | [noboru_netherite_axe.md](noboru_netherite_axe.md) |
 | Sun Bigman Light | `bellity:sun_bigman_light` | Throwable weapon | Implemented | [sun_bigman_light.md](sun_bigman_light.md) |

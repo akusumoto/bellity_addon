@@ -1,5 +1,24 @@
 # Bellity Addon Device Checklist
 
+## Tairyoku Kaifuku: 2026-12-19
+
+Full-heal update: pack validation, changed-script syntax, and all 11 food/drop regression tests passed. Behavior Pack 1.0.17 was deployed using `install-dev.ps1 -Update`; `tools/verify-dev.ps1` confirmed all 50 Behavior Pack files and 53 Resource Pack files match the source by count and SHA-256. No `.mcaddon` was built. In-game full healing and maximum-health behavior remain pending verification.
+
+Initial development deployment, before the full-healing revision: source validation and changed-script syntax checks passed again. `install-dev.ps1 -Update` updated the installed packs, and `tools/verify-dev.ps1` confirmed file-count and SHA-256 equality for all 50 Behavior Pack files and 53 Resource Pack files at that time. No `.mcaddon` was built. The device checks below remain pending.
+
+Initial source verification, before the full-healing revision: pack validation, JavaScript syntax checks for the changed scripts, nine food/drop regression tests, the existing 23 sword regression tests, and `git diff --check` passed. That initial source check did not build a package or deploy development packs. These historical results do not verify the full-healing revision or establish in-game behavior.
+
+- [ ] Packs load without Content Log errors; `bellity:tairyoku_kaifuku` appears in Creative and through `/give`, with the supplied icon and correct Japanese/English names.
+- [ ] Can be eaten at full hunger in 1.6 seconds; Survival consumption removes exactly one item, adding no hunger or saturation.
+- [ ] Starting at maximum health 20, successive foods increase maximum health to 40, 60, 80, and 100 (50 hearts); further foods never exceed 100 on a standard player.
+- [ ] Each food fully heals existing damage and fills all additional hearts after the maximum-health increase. Verify current health becomes 40, 60, 80, and 100 after successive foods, and eating while injured at the cap restores current health to 100.
+- [ ] Additional hearts can be damaged and healed normally. A player who dies before the deferred healing callback is not resurrected; disconnecting before it runs produces no Content Log errors.
+- [ ] The whole bonus expires after 10 minutes of simulation time; eating again refreshes the whole duration, including at the cap. After expiration the next food starts at maximum health 40.
+- [ ] Milk, death, and effect clearing remove the bonus. Saving/reloading and reconnecting retain the remaining duration. Test vanilla Health Boost interaction separately.
+- [ ] Different players have independent bonuses and timers.
+- [ ] Every supported leaf species has an additional 10% chance of dropping exactly one food when broken in Survival; normal sapling, apple, stick, and leaf drops continue normally. Use a large sample, rather than expecting exactly one food in every ten breaks.
+- [ ] Test bare hands, ordinary tools, shears, Silk Touch, Fortune, and placed leaves. Creative breaking, leaf decay, explosions, and commands do not trigger this additional drop.
+
 ## Distribution Package: 2026-11-21
 
 Rebuilt `dist/bellity_addon.mcaddon` with the current user-supplied sword textures, Behavior Pack 1.0.14, and Resource Pack 1.0.10. All Behavior Pack script syntax checks and source validation passed. Package verification confirmed all 78 entries match the source by SHA-256 and use forward-slash paths, without unexpected or duplicate entries. This packaging step did not update installed development packs or establish additional in-game results.

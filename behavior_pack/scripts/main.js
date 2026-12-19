@@ -3,6 +3,7 @@ import { openPallet } from "./pallet.js";
 import { registerDecorateTrapdoor } from "./decorate_trapdoor.js";
 import { registerKakejikuBanner } from "./kakejiku_banner.js";
 import { registerKnockbackSwords } from "./knockback_swords.js";
+import { registerTairyokuKaifuku } from "./tairyoku_kaifuku.js";
 
 const LIGHT_ID = "bellity:sun_bigman_light";
 const LIGHT_BALL_ID = "bellity:light_ball";
@@ -794,6 +795,7 @@ system.beforeEvents.startup.subscribe(({ itemComponentRegistry, blockComponentRe
     onUse: freezeNearbyEnemies,
   });
   registerKnockbackSwords(itemComponentRegistry);
+  registerTairyokuKaifuku(itemComponentRegistry);
 });
 
 system.runInterval(updateCreepyHorseEyeEffects, 1);

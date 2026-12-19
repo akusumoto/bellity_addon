@@ -16,6 +16,7 @@
     "rainbow_leggings": { "textures": "textures/items/rainbow_leggings" },
     "rainbow_boots": { "textures": "textures/items/rainbow_boots" },
     "sun_bigman_light": { "textures": "textures/items/sun_bigman_light" },
+    "tairyoku_kaifuku": { "textures": "textures/items/tairyoku_kaifuku" },
     "wind_sword": { "textures": "textures/items/wind_sword" }
   }
 }

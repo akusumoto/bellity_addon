@@ -53,6 +53,26 @@ const weapons = [
 const atlas = json("resource_pack/textures/item_texture.json").texture_data;
 const languages = ["en_US", "ja_JP"];
 
+const food = json("behavior_pack/items/tairyoku_kaifuku.json")["minecraft:item"];
+assert.equal(food.description.identifier, "bellity:tairyoku_kaifuku");
+assert.equal(food.components["minecraft:display_name"].value, "item.bellity:tairyoku_kaifuku.name");
+assert.equal(food.components["minecraft:icon"], "tairyoku_kaifuku");
+assert.equal(food.components["minecraft:max_stack_size"], 64);
+assert.deepEqual(food.components["minecraft:food"], {
+  nutrition: 0, saturation_modifier: 0, can_always_eat: true,
+});
+assert.equal(food.components["minecraft:use_animation"], "eat");
+assert.equal(food.components["minecraft:use_modifiers"].use_duration, 1.6);
+assert.deepEqual(food.components["bellity:tairyoku_kaifuku"], {});
+assert.equal(atlas.tairyoku_kaifuku.textures, "textures/items/tairyoku_kaifuku");
+assert.deepEqual(readFileSync(resolve(root, "resource_pack/textures/items/tairyoku_kaifuku.png")),
+  readFileSync(resolve(root, "model_data/tairyokukaifuru.png")));
+for (const [locale, name] of [["ja_JP", "タイリョクカイフク"], ["en_US", "Tairyoku Kaifuku"]]) {
+  assert(readFileSync(resolve(root, `resource_pack/texts/${locale}.lang`), "utf8")
+    .split(/\r?\n/).includes(`item.bellity:tairyoku_kaifuku.name=${name}`));
+}
+assert(!existsSync(resolve(root, "behavior_pack/recipes/tairyoku_kaifuku.json")));
+
 for (const [file, id, damage, durability, customComponent] of weapons) {
   const item = json(`behavior_pack/items/${file}.json`)["minecraft:item"];
   assert.equal(item.description.identifier, id);
@@ -295,6 +315,8 @@ assert.deepEqual(
   readFileSync(resolve(root, "model_data/sunlight_ball.png")),
 );
 const script = readFileSync(resolve(root, "behavior_pack/scripts/main.js"), "utf8");
+assert.match(script, /import \{ registerTairyokuKaifuku \} from "\.\/tairyoku_kaifuku\.js"/);
+assert.match(script, /registerTairyokuKaifuku\(itemComponentRegistry\)/);
 assert.match(script, /import \{ registerKnockbackSwords \} from "\.\/knockback_swords\.js"/);
 assert.match(script, /registerKnockbackSwords\(itemComponentRegistry\)/);
 assert.match(script, /itemComponentRegistry\.registerCustomComponent\("bellity:double_knockback_on_hit"/);
@@ -609,6 +631,7 @@ runInNewContext(script.replace(/^import .*;\r?\n/gm, ""), {
   registerDecorateTrapdoor: () => {},
   registerKakejikuBanner: () => {},
   registerKnockbackSwords: () => {},
+  registerTairyokuKaifuku: () => {},
   system: {
     beforeEvents: { startup: { subscribe: (callback) => callback({
       itemComponentRegistry: { registerCustomComponent: (id, component) => registeredComponents.set(id, component) },
@@ -837,4 +860,4 @@ for (const event of [{ face: "Down" }, { face: "invalid" }, { face: "Up" },
 }
 assert.match(script, /registerKakejikuBanner\(blockComponentRegistry\)/);
 
-console.log("Bellity pack validation passed: 16 items, 3 blocks, 17 recipes, Rainbow Armor definitions/recipes/supplied textures/attachables/geometry, Wind/Osu Sword definitions and supplied textures, Kakejiku Banner assets/20 placement states/callbacks, Gold Shield assets/attachable, trapdoor assets/state callbacks, Pallet UI/placement callbacks, levitation callback, light ball, freeze effect, connectable train cart, textures, names, manifests.");
+console.log("Bellity pack validation passed: items (including Tairyoku Kaifuku food and supplied texture), blocks, recipes, Rainbow Armor, Wind/Osu Swords, Kakejiku Banner, Gold Shield, trapdoor, Pallet, levitation, light ball, freeze effect, connectable train cart, textures, names, manifests. Runtime verification remains separate.");

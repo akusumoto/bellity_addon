@@ -4,6 +4,7 @@ This is a custom-content addon for Minecraft Bedrock Edition 1.21.110 or later. 
 
 | Feature | Obtaining Method | Details |
 |---|---|---|
+| Tairyoku Kaifuku | Leaf drops, Creative, `/give` | [Design Document](spec/tairyoku_kaifuku.md) |
 | Bellity Sword | Crafting Table, Creative, `/give` | [Design Document](spec/bellity_sword.md) |
 | Slightly Netherite Axe | Crafting Table, Creative, `/give` | [Design Document](spec/noboru_netherite_axe.md) |
 | Sun Bigman Light | Crafting Table, Creative, `/give` | [Design Document](spec/sun_bigman_light.md) |
@@ -59,6 +60,7 @@ Update mode requires both installed Bellity packs to exist and verifies that the
 Obtaining commands:
 
 ```text
+/give @s bellity:tairyoku_kaifuku
 /give @s bellity:bellity_sword
 /give @s bellity:noboru_netherite_axe
 /give @s bellity:sun_bigman_light
