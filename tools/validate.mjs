@@ -37,8 +37,16 @@ const rp = json("resource_pack/manifest.json");
 assert.equal(bp.header.name, "ベリティアドオン");
 assert.equal(rp.header.name, "ベリティアドオン");
 assert.notEqual(bp.header.uuid, rp.header.uuid);
-assert(bp.dependencies.some((d) => d.uuid === rp.header.uuid &&
-  JSON.stringify(d.version) === JSON.stringify(rp.header.version)));
+assert.deepEqual(bp.dependencies.filter((d) => d.uuid), [
+  { uuid: rp.header.uuid, version: rp.header.version },
+], "Behavior Pack must depend on the matching Resource Pack header UUID/version");
+assert.deepEqual(rp.dependencies, [
+  { uuid: bp.header.uuid, version: bp.header.version },
+], "Resource Pack must depend on the matching Behavior Pack header UUID/version");
+assert.equal(rp.header.pack_scope, "world", "Resource Pack must be scoped to worlds");
+for (const pack of [bp, rp]) {
+  for (const module of pack.modules) assert.deepEqual(module.version, pack.header.version);
+}
 assert(bp.dependencies.some((d) => d.module_name === "@minecraft/server"));
 assert(bp.dependencies.some((d) => d.module_name === "@minecraft/server-ui" && d.version === "2.0.0"));
 

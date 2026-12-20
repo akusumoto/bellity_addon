@@ -1,5 +1,25 @@
 # Bellity Addon Device Checklist
 
+## Distribution Package: 2026-12-20
+
+Built `dist/bellity_addon.mcaddon` with BP 1.0.22 and RP 1.0.15, including reciprocal pack dependencies and Resource Pack world scope. `build.ps1` passed syntax checks for every Behavior Pack script and full source validation. Its package verification confirmed all 118 archive entries use forward-slash paths and match source files by SHA-256, with no unexpected or duplicate entries; archived manifest versions match current source.
+
+Both versions exceed the most recent recorded build on 2026-12-19 (BP 1.0.17 and RP 1.0.12). Separately, binary-safe inspection of the previous Git-saved `dist/bellity_addon.mcaddon`, last changed by commit `c948f98`, found BP 1.0.15 and RP 1.0.11; the new package also exceeds both of those archived versions. The build record and the Git-saved archive are different baselines.
+
+Package size is 128,687 bytes. Packaging does not establish successful import, paired activation, or runtime feature behavior on a device. Those checks remain pending; this build did not update development packs.
+
+## Paired Pack Activation: 2026-12-20
+
+User reported that activating the Behavior Pack still required manually activating the Resource Pack. Before the change, BP 1.0.21 already depended on the correct RP header UUID/version 1.0.14. Installed development packs matched all 59 BP and 59 RP source files; inspection of the shared imported/development pack directories found only the development copies with Bellity's UUIDs. The cause remains unconfirmed. BP 1.0.22 and RP 1.0.15 add reciprocal RP-to-BP dependency and Resource Pack world scope, following the official cooperative add-on manifest structure. Runtime activation remains pending verification.
+
+Source validation passed with checks for both dependency UUID/version pairs, world scope, and module/header version consistency. Validator syntax and whitespace checks passed. `install-dev.ps1 -Update` deployed BP 1.0.22 and RP 1.0.15; `tools/verify-dev.ps1` confirmed file-count and SHA-256 equality for all 59 BP files and 59 RP files. No `.mcaddon` was built. These results establish configuration and deployment only.
+
+- [ ] Restart Minecraft after installing both updated packs. In a fresh test world, activate only the Behavior Pack and confirm the Resource Pack automatically appears in Active without separate activation.
+- [ ] Enter the world and verify Japanese names, item textures, custom blocks/entities, and sounds load without missing-resource or dependency errors.
+- [ ] Save, exit, and reopen the world; both packs remain applied at matching versions.
+- [ ] Starting from neither pack active, activate the Resource Pack and confirm its Behavior Pack dependency is resolved; the Resource Pack is unavailable as a Global Resources pack.
+- [ ] In an isolated test installation with a dependency missing or mismatched, Minecraft reports the dependency problem rather than silently providing a fully working addon. Do not remove packs from an existing gameplay world for this check.
+
 ## Otsukimi and Moon: 2026-12-20
 
 Added reusable Otsukimi (`bellity:otsukimi`) and material Moon (`bellity:moon`) with the supplied PNGs. Each use drops a single stack of 1 through 3 Moon items with equal probability. Moon's eventual recipe use is undefined. Behavior Pack 1.0.21; Resource Pack 1.0.14. Device verification is pending.
@@ -54,6 +74,10 @@ Source verification passed: full pack validation (including four states, exact r
 - [ ] The empty skewer cannot be eaten or specially used, retaining the empty-skewer image until dropped. Dropping it yields exactly one vanilla Stick, which can be picked up and used normally.
 - [ ] Dropping any edible state preserves that state. Check rapid drops, container/death drops, chunk unload/reload, all dimensions, and no duplicate/lost drops.
 - [ ] Inventory moves, saving/reloading, and reconnecting preserve the remaining dumplings. All four icons match the supplied artwork.
+
+## Distribution Package: 2026-12-19
+
+Created `dist/bellity_addon.mcaddon` with the Tairyoku Kaifuku maximum-health and full-healing behavior, Behavior Pack 1.0.17, and Resource Pack 1.0.12. All Behavior Pack script syntax checks and source validation passed. Package verification confirmed all 103 entries use forward-slash paths and match source files by SHA-256. This archive check does not establish Minecraft runtime behavior.
 
 ## Tairyoku Kaifuku: 2026-12-19
 

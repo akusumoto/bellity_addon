@@ -36,7 +36,7 @@ Run the following commands from the project root in PowerShell.
 ./build.ps1
 ```
 
-This command checks all Behavior Pack scripts for JavaScript syntax, validates the pack files, and then creates `dist/bellity_addon.mcaddon`. It verifies forward-slash ZIP entry paths and SHA-256 equality with every source pack file using `tools/verify-package.ps1`. Node.js must be available on `PATH`. Any existing package at that path is replaced. Import the generated file into Minecraft, then enable both the Behavior Pack and Resource Pack in your world.
+This command checks all Behavior Pack scripts for JavaScript syntax, validates the pack files, and then creates `dist/bellity_addon.mcaddon`. It verifies forward-slash ZIP entry paths and SHA-256 equality with every source pack file using `tools/verify-package.ps1`. Node.js must be available on `PATH`. Any existing package at that path is replaced. Import the generated file into Minecraft so both packs are installed. In world settings, activate the Behavior Pack; its paired Resource Pack is intended to activate automatically through the manifests. Confirm that it appears under active Resource Packs before entering the world. This paired activation still requires in-game verification.
 
 ### Install Development Packs
 
@@ -59,6 +59,8 @@ Update mode requires both installed Bellity packs to exist and verifies that the
 ```powershell
 ./tools/verify-dev.ps1
 ```
+
+After a manifest update, restart Minecraft so it rescans both installed packs. To verify paired activation, create a new test world, activate only the Bellity Behavior Pack, and check that the Bellity Resource Pack is also active. Bellity's Resource Pack is scoped to worlds and is not a Global Resources pack. If automatic activation still fails, check for missing-dependency messages and other installed Bellity versions, and record the Minecraft version and activation screen used. Importing both packs is required; installing a Behavior Pack alone cannot install a missing Resource Pack.
 
 Obtaining commands:
 

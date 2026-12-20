@@ -61,7 +61,7 @@ tests/test_checklist.md            # Device-verification record
 dist/bellity_addon.mcaddon         # Distribution package
 ```
 
-The Behavior Pack defines items, blocks, recipes, entities, and Script API behavior. The Resource Pack provides display names, textures, geometry, and rendering data. The Behavior Pack depends on the Resource Pack, `@minecraft/server` 2.0.0, and `@minecraft/server-ui` 2.0.0. `scripts/main.js` registers custom item components; `scripts/pallet.js` implements the Pallet form and placement. Consult the manifests for the current pack versions. Both packs use `min_engine_version` 1.21.110.
+The Behavior Pack defines items, blocks, recipes, entities, and Script API behavior. The Resource Pack provides display names, textures, geometry, and rendering data. Both packs declare a dependency on the other's header UUID and exact header version. The Behavior Pack additionally depends on `@minecraft/server` 2.0.0 and `@minecraft/server-ui` 2.0.0. `scripts/main.js` registers custom item components; `scripts/pallet.js` implements the Pallet form and placement. Consult the manifests for the current pack versions. Both packs use `min_engine_version` 1.21.110.
 
 ## Common Specifications
 
@@ -75,7 +75,17 @@ The Behavior Pack defines items, blocks, recipes, entities, and Script API behav
 
 ## Build and Development Packs
 
-Run `./build.ps1` from the project root. After JavaScript syntax and `tools/validate.mjs` checks pass, the script packages both packs as `dist/bellity_addon.mcaddon`. Import that package into Minecraft and enable both the Behavior Pack and Resource Pack in the world.
+Run `./build.ps1` from the project root only when packaging is requested. After JavaScript syntax and `tools/validate.mjs` checks pass, the script packages both packs as `dist/bellity_addon.mcaddon`. Import both included packs, then activate the Behavior Pack in world settings. The paired Resource Pack is intended to activate through manifest dependencies; confirm it appears in the world's active Resource Packs.
+
+### Paired Pack Activation
+
+Both packs must be installed. Pack dependencies reference header UUIDs, not module UUIDs, and must be updated together whenever either pack version changes. The Resource Pack declares `header.pack_scope: "world"`, so it belongs to individual worlds rather than Global Resources. Reciprocal pack dependencies follow the [official cooperative add-on guidance](https://learn.microsoft.com/en-us/minecraft/creator/documents/practices/guidelinesforbuildingcooperativeaddons?view=minecraft-bedrock-stable); world scope is not itself an activation switch.
+
+The existing BP-to-RP dependency already matched the documented automatic-activation mechanism. The user reported that RP still required manual activation on 2026-12-20. Installed development packs matched source, and no additional matching Bellity pack UUIDs were found in the shared imported/development pack folders inspected. This does not identify the runtime cause or rule out a different world/profile/cache. BP 1.0.22 and RP 1.0.15 add RP-to-BP dependency and world scope while preserving pack UUIDs and Script API dependencies.
+
+After updating both packs, restart Minecraft to rescan manifests and test in a new world: activate only the Behavior Pack, then inspect active Resource Packs before entering. Test resource-only activation, missing dependencies, and reloading separately. Source validation checks reciprocal dependency UUID/version pairs, Resource Pack scope, and module/header version agreement; it cannot establish activation behavior in Minecraft. Record runtime results in the device checklist.
+
+Deployment on 2026-12-20: source validation, validator syntax, and whitespace checks passed. `install-dev.ps1 -Update` installed BP 1.0.22 and RP 1.0.15; `tools/verify-dev.ps1` confirmed all 59 BP files and 59 RP files match source by file count and SHA-256. No `.mcaddon` was built. Automatic paired activation remains pending device verification.
 
 Development-pack locations for Minecraft Bedrock on Windows are:
 
