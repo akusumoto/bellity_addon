@@ -8,6 +8,7 @@ Current feature specifications:
 
 | Feature | ID | Category | Status | Details |
 |---|---|---|---|---|
+| San-Shoku Dnago | `bellity:sanshoku_dango` | Food | Implemented; device verification pending | [sanshoku_dango.md](sanshoku_dango.md) |
 | Tairyoku Kaifuku | `bellity:tairyoku_kaifuku` | Food | Implemented; device verification pending | [tairyoku_kaifuku.md](tairyoku_kaifuku.md) |
 | Bellity Sword | `bellity:bellity_sword` | Sword | Implemented | [bellity_sword.md](bellity_sword.md) |
 | Slightly Netherite Axe | `bellity:noboru_netherite_axe` | Axe | Implemented | [noboru_netherite_axe.md](noboru_netherite_axe.md) |

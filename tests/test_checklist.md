@@ -1,5 +1,34 @@
 # Bellity Addon Device Checklist
 
+## San-Shoku Dnago Held-State Correction: 2026-12-20
+
+User observed the next-state skewer dropping after eating. Removed native food-conversion remainders and changed the consumption script to return the next state to the captured hotbar slot after native consumption finishes. Behavior Pack 1.0.19; Resource Pack remains 1.0.13. The correction still requires device verification.
+
+Source verification passed: full pack validation, script syntax, whitespace checks, and all 49 regression tests including 15 dango tests. `install-dev.ps1 -Update` deployed the correction; `tools/verify-dev.ps1` confirmed file-count and SHA-256 equality for 56 Behavior Pack files and 57 Resource Pack files. No `.mcaddon` was built. Reload the world and verify the corrected in-hand behavior below.
+
+- [ ] Each completed bite keeps the next state in the consumed hotbar slot, without spawning an item on the ground. Verify all three transitions, including the final empty skewer.
+- [ ] Repeat with every other inventory slot occupied, at full hunger/full health, and in Survival, Adventure, and Creative.
+- [ ] Switching the selected slot before the deferred return does not replace the newly selected item. Other items are preserved if the consumed slot is filled by another action.
+- [ ] Interrupted eating does not heal or change the held state. Each completed bite still heals at most 2 points.
+- [ ] The empty skewer remains inert in hand and only converts to a vanilla Stick when dropped.
+
+## San-Shoku Dnago: 2026-12-20
+
+Implemented four skewer states, one-heart healing per completed bite, the supplied images, the two-Wheat/one-Stick recipe, and dropped-empty-skewer conversion to a vanilla Stick. Behavior Pack 1.0.18 and Resource Pack 1.0.13. Device verification is pending.
+
+Development deployment on 2026-12-20: source validation and changed-script syntax checks passed again. `install-dev.ps1 -Update` updated both installed packs; `tools/verify-dev.ps1` confirmed file-count and SHA-256 equality for all 56 Behavior Pack files and 57 Resource Pack files. No `.mcaddon` was built. Reload the Minecraft world before running the device checks below; in-game behavior remains unverified.
+
+Source verification passed: full pack validation (including four states, exact recipe, localization, and byte-for-byte supplied textures), changed-script syntax checks, all 42 regression tests including eight dango tests, and tracked-file whitespace checks. These checks do not establish Minecraft runtime behavior.
+
+- [ ] Packs load without Content Log errors; the initial item is available in Creative and via `/give @s bellity:sanshoku_dango`, with Japanese name `三色団子` and English name `San-Shoku Dnago`.
+- [ ] Recipe `["  C", " C ", "S  "]` consumes exactly two Wheat and one Stick and produces one complete skewer.
+- [ ] Each of three completed 1.6-second bites restores 2 health points (one heart) and advances the image exactly once, through the four supplied PNGs in order. Maximum health does not increase.
+- [ ] Healing caps at the effective maximum, including with Health Boost; each bite still consumes a dumpling at full health/full hunger. Hunger and saturation are not restored.
+- [ ] Interrupted eating gives no healing or state change. Dead/disconnected players cause no script errors. Check separate players and repeat with Survival, Adventure, and Creative.
+- [ ] The empty skewer cannot be eaten or specially used, retaining the empty-skewer image until dropped. Dropping it yields exactly one vanilla Stick, which can be picked up and used normally.
+- [ ] Dropping any edible state preserves that state. Check rapid drops, container/death drops, chunk unload/reload, all dimensions, and no duplicate/lost drops.
+- [ ] Inventory moves, saving/reloading, and reconnecting preserve the remaining dumplings. All four icons match the supplied artwork.
+
 ## Tairyoku Kaifuku: 2026-12-19
 
 Full-heal update: pack validation, changed-script syntax, and all 11 food/drop regression tests passed. Behavior Pack 1.0.17 was deployed using `install-dev.ps1 -Update`; `tools/verify-dev.ps1` confirmed all 50 Behavior Pack files and 53 Resource Pack files match the source by count and SHA-256. No `.mcaddon` was built. In-game full healing and maximum-health behavior remain pending verification.

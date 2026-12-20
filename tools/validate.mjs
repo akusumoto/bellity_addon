@@ -3,6 +3,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { runInNewContext } from "node:vm";
 import { validateRainbowArmor } from "./validate-rainbow-armor.mjs";
+import { validateSanshokuDango } from "./validate-sanshoku-dango.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const json = (path) => JSON.parse(readFileSync(resolve(root, path), "utf8"));
@@ -27,6 +28,7 @@ function validateJsonTree(relativeDirectory) {
 validateJsonTree("behavior_pack");
 validateJsonTree("resource_pack");
 validateRainbowArmor(root);
+validateSanshokuDango(root);
 
 const bp = json("behavior_pack/manifest.json");
 const rp = json("resource_pack/manifest.json");
@@ -276,6 +278,7 @@ assert.deepEqual(recipeFiles, [
   "rainbow_chestplate.json",
   "rainbow_helmet.json",
   "rainbow_leggings.json",
+  "sanshoku_dango.json",
   "sun_bigman_light.json",
   "wind_sword.json",
 ]);
@@ -632,6 +635,7 @@ runInNewContext(script.replace(/^import .*;\r?\n/gm, ""), {
   registerKakejikuBanner: () => {},
   registerKnockbackSwords: () => {},
   registerTairyokuKaifuku: () => {},
+  registerSanshokuDango: () => {},
   system: {
     beforeEvents: { startup: { subscribe: (callback) => callback({
       itemComponentRegistry: { registerCustomComponent: (id, component) => registeredComponents.set(id, component) },
@@ -860,4 +864,4 @@ for (const event of [{ face: "Down" }, { face: "invalid" }, { face: "Up" },
 }
 assert.match(script, /registerKakejikuBanner\(blockComponentRegistry\)/);
 
-console.log("Bellity pack validation passed: items (including Tairyoku Kaifuku food and supplied texture), blocks, recipes, Rainbow Armor, Wind/Osu Swords, Kakejiku Banner, Gold Shield, trapdoor, Pallet, levitation, light ball, freeze effect, connectable train cart, textures, names, manifests. Runtime verification remains separate.");
+console.log("Bellity pack validation passed: items (including San-Shoku Dnago states and Tairyoku Kaifuku food), blocks, recipes, Rainbow Armor, Wind/Osu Swords, Kakejiku Banner, Gold Shield, trapdoor, Pallet, levitation, light ball, freeze effect, connectable train cart, textures, names, manifests. Runtime verification remains separate.");
