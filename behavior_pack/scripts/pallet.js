@@ -2,14 +2,20 @@ import { ActionFormData } from "@minecraft/server-ui";
 import { Direction } from "@minecraft/server";
 
 const CONCRETE_OPTIONS = [
-  { label: "赤", icon: "textures/blocks/concrete_red" },
-  { label: "オレンジ", icon: "textures/blocks/concrete_orange" },
-  { label: "黄色", icon: "textures/blocks/concrete_yellow" },
-  { label: "緑", icon: "textures/blocks/concrete_green" },
-  { label: "空色", icon: "textures/blocks/concrete_light_blue" },
-  { label: "青", icon: "textures/blocks/concrete_blue" },
-  { label: "紫", icon: "textures/blocks/concrete_purple" },
-  { label: "桃", icon: "textures/blocks/concrete_pink" },
+  { label: "赤", block: "minecraft:red_concrete", icon: "textures/blocks/concrete_red" },
+  { label: "オレンジ", block: "minecraft:orange_concrete", icon: "textures/blocks/concrete_orange" },
+  { label: "黄色", block: "minecraft:yellow_concrete", icon: "textures/blocks/concrete_yellow" },
+  { label: "緑", block: "minecraft:green_concrete", icon: "textures/blocks/concrete_green" },
+  { label: "空色", block: "minecraft:light_blue_concrete", icon: "textures/blocks/concrete_light_blue" },
+  { label: "青", block: "minecraft:blue_concrete", icon: "textures/blocks/concrete_blue" },
+  { label: "紫", block: "minecraft:purple_concrete", icon: "textures/blocks/concrete_purple" },
+  { label: "桃", block: "minecraft:pink_concrete", icon: "textures/blocks/concrete_pink" },
+  { label: "黒", block: "minecraft:black_concrete", icon: "textures/blocks/concrete_black" },
+  { label: "灰色", block: "minecraft:gray_concrete", icon: "textures/blocks/concrete_gray" },
+  { label: "薄灰色", block: "minecraft:light_gray_concrete", icon: "textures/blocks/concrete_silver" },
+  { label: "白", block: "minecraft:white_concrete", icon: "textures/blocks/concrete_white" },
+  { label: "茶色", block: "minecraft:brown_concrete", icon: "textures/blocks/concrete_brown" },
+  { label: "黄緑", block: "minecraft:lime_concrete", icon: "textures/blocks/concrete_lime" },
 ];
 const openForms = new Set();
 const FACE_OFFSETS = {
@@ -62,8 +68,7 @@ export async function openPallet({ source: player }) {
       player.sendMessage("The Pallet needs an empty space beside the targeted block.");
       return;
     }
-    const color = option.icon.slice("textures/blocks/concrete_".length);
-    block.setType(`minecraft:${color}_concrete`);
+    block.setType(option.block);
   } catch (error) {
     console.warn(`Pallet form failed: ${error}`);
   } finally {

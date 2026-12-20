@@ -1,5 +1,16 @@
 # Bellity Addon Device Checklist
 
+## Pallet Additional Colors: 2026-12-20
+
+Added Black, Gray, Light Gray, White, Brown, and Lime after the original eight Pallet choices, for fourteen choices total. Initial source versions were BP 1.0.20 and RP 1.0.13. Full source validation, syntax checks for the changed script and validator, and whitespace checks passed. Mock validation verifies all fourteen placement mappings, exact ordered button labels/icons, and existing placement guards. Device verification is pending.
+
+Deployed with Otsukimi and Moon on 2026-12-20 in BP 1.0.21 and RP 1.0.14. Source validation and changed-script syntax passed; installed verification confirmed file counts and SHA-256 equality for 59 BP files and 59 RP files. No `.mcaddon` was built. World reload and device checks remain pending.
+
+- [ ] The form retains its original eight choices and appends `黒`, `灰色`, `薄灰色`, `白`, `茶色`, and `黄緑` in that order, with matching vanilla concrete icons.
+- [ ] Every choice places its corresponding concrete, including `minecraft:light_gray_concrete` for `薄灰色` despite the icon filename `concrete_silver`.
+- [ ] All fourteen choices are accessible in the form; inspect scrolling on the target device and check the last Lime choice.
+- [ ] Recheck all six block faces, occupied destinations, cancellation, out-of-range/missing targets, repeated use, and multiplayer isolation. The Pallet is retained and no concrete inventory is required.
+
 ## San-Shoku Dnago Held-State Correction: 2026-12-20
 
 User observed the next-state skewer dropping after eating. Removed native food-conversion remainders and changed the consumption script to return the next state to the captured hotbar slot after native consumption finishes. Behavior Pack 1.0.19; Resource Pack remains 1.0.13. The correction still requires device verification.

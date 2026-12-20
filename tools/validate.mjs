@@ -714,7 +714,8 @@ const palletContext = {
 runInNewContext(readFileSync(resolve(root, "behavior_pack/scripts/pallet.js"), "utf8")
   .replace(/^import .*;\r?\n/gm, "").replace("export async function", "async function"), palletContext);
 const usePallet = () => palletContext.openPallet({ source: player });
-const colors = ["red", "orange", "yellow", "green", "light_blue", "blue", "purple", "pink"];
+const colors = ["red", "orange", "yellow", "green", "light_blue", "blue", "purple", "pink",
+  "black", "gray", "light_gray", "white", "brown", "lime"];
 for (let selection = 0; selection < colors.length; selection++) {
   result = { canceled: false, selection };
   placed.length = 0;
@@ -723,8 +724,10 @@ for (let selection = 0; selection < colors.length; selection++) {
 }
 assert.equal(forms[0].bodyValue, "セットするコンクリートを選択");
 assert.equal(forms[0].titleValue.translate, "item.bellity:pallet.name");
-assert.deepEqual(forms[0].buttons, ["赤", "オレンジ", "黄色", "緑", "空色", "青", "紫", "桃"]
-  .map((label, index) => [label, `textures/blocks/concrete_${colors[index]}`]));
+assert.deepEqual(forms[0].buttons, ["赤", "オレンジ", "黄色", "緑", "空色", "青", "紫", "桃",
+  "黒", "灰色", "薄灰色", "白", "茶色", "黄緑"]
+  .map((label, index) => [label,
+    `textures/blocks/concrete_${colors[index] === "light_gray" ? "silver" : colors[index]}`]));
 for (const [face, location] of [
   ["Down", { x: 0, y: -1, z: 0 }], ["Up", { x: 0, y: 1, z: 0 }],
   ["North", { x: 0, y: 0, z: -1 }], ["South", { x: 0, y: 0, z: 1 }],

@@ -50,6 +50,14 @@ The custom item component `bellity:open_pallet` opens an `ActionFormData` server
 | 青 | `minecraft:blue_concrete` | `textures/blocks/concrete_blue` |
 | 紫 | `minecraft:purple_concrete` | `textures/blocks/concrete_purple` |
 | 桃 | `minecraft:pink_concrete` | `textures/blocks/concrete_pink` |
+| 黒 | `minecraft:black_concrete` | `textures/blocks/concrete_black` |
+| 灰色 | `minecraft:gray_concrete` | `textures/blocks/concrete_gray` |
+| 薄灰色 | `minecraft:light_gray_concrete` | `textures/blocks/concrete_silver` |
+| 白 | `minecraft:white_concrete` | `textures/blocks/concrete_white` |
+| 茶色 | `minecraft:brown_concrete` | `textures/blocks/concrete_brown` |
+| 黄緑 | `minecraft:lime_concrete` | `textures/blocks/concrete_lime` |
+
+The six additional colors follow the original eight, for fourteen choices total. Light Gray uses the vanilla `concrete_silver` texture but places `minecraft:light_gray_concrete`; its block ID must not be inferred directly from the icon suffix. This mapping matches the [Mojang vanilla texture reference](https://github.com/Mojang/bedrock-samples/blob/main/resource_pack/textures/terrain_texture.json).
 
 When the form opens, the script captures the block face the player is aiming at using a six-block raycast. Selecting a color places one corresponding concrete block in the adjacent cell outside that face. The target remains the cell captured at opening, so aiming elsewhere while the form is open does not change the destination.
 
@@ -68,5 +76,9 @@ Placement requires an air block at the destination, a valid player in the same d
 - Source checks: `tools/validate.mjs`
 
 ## Device Verification
+
+Color expansion on 2026-12-20: Black, Gray, Light Gray, White, Brown, and Lime were added in the order listed above. Initial source versions were BP 1.0.20 and RP 1.0.13. Full source validation, syntax checks for the changed script and validator, and whitespace checks passed. Mock validation covers placement for all fourteen choices, exact ordered labels/icons, and existing placement guards. Device verification is pending.
+
+Development deployment on 2026-12-20: the color expansion was deployed together with Otsukimi and Moon in BP 1.0.21 and RP 1.0.14 using `install-dev.ps1 -Update`. Source validation and changed-script syntax checks passed again; `tools/verify-dev.ps1` confirmed all 59 BP files and 59 RP files match source by file count and SHA-256. No `.mcaddon` was built. Reload the world before device verification.
 
 All Minecraft Bedrock checks remain pending. Verify pack loading and the Content Log, localized names, supplied image, Creative availability, `/give`, stack size, recipe, exact form body and ordered button labels/icons, and placement for every color on all six block faces. Verify cancellation, no aimed block, out-of-range targets, occupied destinations, moving or changing dimensions while the form is open, repeated use, multiplayer use, player disconnection, and saving/reloading. Confirm the Pallet is retained, no concrete inventory is required, and placed concrete persists. Mock callbacks and source validation do not establish in-game behavior.
