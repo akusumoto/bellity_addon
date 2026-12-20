@@ -4,6 +4,8 @@ This is a custom-content addon for Minecraft Bedrock Edition 1.21.110 or later. 
 
 | Feature | Obtaining Method | Details |
 |---|---|---|
+| Otsukimi | Creative, `/give` | [Design Document](spec/otsukimi.md) |
+| Moon | Otsukimi drops, Creative, `/give` | [Design Document](spec/moon.md) |
 | San-Shoku Dnago | Crafting Table, Creative, `/give` | [Design Document](spec/sanshoku_dango.md) |
 | Tairyoku Kaifuku | Leaf drops, Creative, `/give` | [Design Document](spec/tairyoku_kaifuku.md) |
 | Bellity Sword | Crafting Table, Creative, `/give` | [Design Document](spec/bellity_sword.md) |
@@ -61,6 +63,8 @@ Update mode requires both installed Bellity packs to exist and verifies that the
 Obtaining commands:
 
 ```text
+/give @s bellity:otsukimi
+/give @s bellity:moon
 /give @s bellity:sanshoku_dango
 /give @s bellity:tairyoku_kaifuku
 /give @s bellity:bellity_sword

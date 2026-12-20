@@ -1,5 +1,20 @@
 # Bellity Addon Device Checklist
 
+## Otsukimi and Moon: 2026-12-20
+
+Added reusable Otsukimi (`bellity:otsukimi`) and material Moon (`bellity:moon`) with the supplied PNGs. Each use drops a single stack of 1 through 3 Moon items with equal probability. Moon's eventual recipe use is undefined. Behavior Pack 1.0.21; Resource Pack 1.0.14. Device verification is pending.
+
+Development deployment on 2026-12-20: validation and changed-script syntax checks passed again. `install-dev.ps1 -Update` deployed both items and the Pallet color expansion; `tools/verify-dev.ps1` confirmed all 59 BP files and 59 RP files match source by file count and SHA-256. No `.mcaddon` was built. Reload the world before running the device checks below.
+
+Source verification passed: full pack validation, changed-script and validator syntax checks, whitespace checks, and all 55 regression tests including six Otsukimi tests. Checks cover exact definitions and localization, byte-for-byte supplied icons, no unspecified recipes, random-count boundaries, retained Otsukimi, repeated use, independent player drops, invalid sources, and spawn failures. These checks do not establish in-game behavior.
+
+- [ ] Both items load without Content Log errors, appear in Creative and via `/give`, and show the exact Japanese/English names and supplied images.
+- [ ] Use Otsukimi in Survival, Adventure, and Creative, including the mobile interact button. Each activation produces an actual dropped stack of exactly 1, 2, or 3 Moon items. Observe all three outcomes over repeated uses; do not expect an exact small-sample distribution.
+- [ ] Otsukimi remains in hand after every use, with no consumption or durability loss. Repeat use continues producing Moon items.
+- [ ] Drops appear near the user in the correct dimension and can be picked up. Verify multiple players do not share locations, counts, or inventories; test near walls and world limits.
+- [ ] Moon stacks to 64, transfers normally between inventory and containers, and has no active use or placement ability. No crafting recipe involving Moon is available yet.
+- [ ] Both items and acquired Moon persist after saving/reloading, with no Content Log errors.
+
 ## Pallet Additional Colors: 2026-12-20
 
 Added Black, Gray, Light Gray, White, Brown, and Lime after the original eight Pallet choices, for fourteen choices total. Initial source versions were BP 1.0.20 and RP 1.0.13. Full source validation, syntax checks for the changed script and validator, and whitespace checks passed. Mock validation verifies all fourteen placement mappings, exact ordered button labels/icons, and existing placement guards. Device verification is pending.

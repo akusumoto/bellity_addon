@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { runInNewContext } from "node:vm";
 import { validateRainbowArmor } from "./validate-rainbow-armor.mjs";
 import { validateSanshokuDango } from "./validate-sanshoku-dango.mjs";
+import { validateOtsukimi } from "./validate-otsukimi.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const json = (path) => JSON.parse(readFileSync(resolve(root, path), "utf8"));
@@ -29,6 +30,7 @@ validateJsonTree("behavior_pack");
 validateJsonTree("resource_pack");
 validateRainbowArmor(root);
 validateSanshokuDango(root);
+validateOtsukimi(root);
 
 const bp = json("behavior_pack/manifest.json");
 const rp = json("resource_pack/manifest.json");
@@ -636,6 +638,7 @@ runInNewContext(script.replace(/^import .*;\r?\n/gm, ""), {
   registerKnockbackSwords: () => {},
   registerTairyokuKaifuku: () => {},
   registerSanshokuDango: () => {},
+  registerOtsukimi: () => {},
   system: {
     beforeEvents: { startup: { subscribe: (callback) => callback({
       itemComponentRegistry: { registerCustomComponent: (id, component) => registeredComponents.set(id, component) },

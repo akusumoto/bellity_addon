@@ -2,6 +2,8 @@
   "resource_pack_name": "bellity_weapons",
   "texture_name": "atlas.items",
   "texture_data": {
+    "otsukimi": { "textures": "textures/items/otsukimi" },
+    "moon": { "textures": "textures/items/moon" },
     "sanshoku_dango_0": { "textures": "textures/items/sanshoku_dango_0" },
     "sanshoku_dango_1": { "textures": "textures/items/sanshoku_dango_1" },
     "sanshoku_dango_2": { "textures": "textures/items/sanshoku_dango_2" },

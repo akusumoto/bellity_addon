@@ -5,6 +5,7 @@ import { registerKakejikuBanner } from "./kakejiku_banner.js";
 import { registerKnockbackSwords } from "./knockback_swords.js";
 import { registerTairyokuKaifuku } from "./tairyoku_kaifuku.js";
 import { registerSanshokuDango } from "./sanshoku_dango.js";
+import { registerOtsukimi } from "./otsukimi.js";
 
 const LIGHT_ID = "bellity:sun_bigman_light";
 const LIGHT_BALL_ID = "bellity:light_ball";
@@ -798,6 +799,7 @@ system.beforeEvents.startup.subscribe(({ itemComponentRegistry, blockComponentRe
   registerKnockbackSwords(itemComponentRegistry);
   registerTairyokuKaifuku(itemComponentRegistry);
   registerSanshokuDango(itemComponentRegistry);
+  registerOtsukimi(itemComponentRegistry);
 });
 
 system.runInterval(updateCreepyHorseEyeEffects, 1);

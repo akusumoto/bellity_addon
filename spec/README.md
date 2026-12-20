@@ -8,6 +8,8 @@ Current feature specifications:
 
 | Feature | ID | Category | Status | Details |
 |---|---|---|---|---|
+| Otsukimi | `bellity:otsukimi` | Use-activated item | Implemented; device verification pending | [otsukimi.md](otsukimi.md) |
+| Moon | `bellity:moon` | Material | Implemented; recipe use undefined; device verification pending | [moon.md](moon.md) |
 | San-Shoku Dnago | `bellity:sanshoku_dango` | Food | Implemented; device verification pending | [sanshoku_dango.md](sanshoku_dango.md) |
 | Tairyoku Kaifuku | `bellity:tairyoku_kaifuku` | Food | Implemented; device verification pending | [tairyoku_kaifuku.md](tairyoku_kaifuku.md) |
 | Bellity Sword | `bellity:bellity_sword` | Sword | Implemented | [bellity_sword.md](bellity_sword.md) |
