@@ -18,6 +18,7 @@ This is a custom-content addon for Minecraft Bedrock Edition 1.21.110 or later. 
 | Air Sword | Crafting Table, Creative, `/give` | [Design Document](spec/air_sword.md) |
 | Wind Sword | Crafting Table, Creative, `/give` | [Design Document](spec/wind_sword.md) |
 | Osu Sword | Crafting Table, Creative, `/give` | [Design Document](spec/osu_sword.md) |
+| Fire Bow | Crafting Table, Creative, `/give` | [Design Document](spec/fire_bow.md) |
 | Pallet | Crafting Table, Creative, `/give` | [Design Document](spec/pallet.md) |
 | Gold Shield | Crafting Table, Creative, `/give` | [Design Document](spec/gold_shield.md) |
 | Kakejiku Banner | Creative, `/give` | [Design Document](spec/kakejiku_banner.md) |
@@ -79,6 +80,7 @@ Obtaining commands:
 /give @s bellity:air_sword
 /give @s bellity:wind_sword
 /give @s bellity:osu_sword
+/give @s bellity:fire_bow
 /give @s bellity:pallet
 /give @s bellity:gold_shield
 /give @s bellity:kakejiku_banner

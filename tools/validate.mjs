@@ -5,6 +5,7 @@ import { runInNewContext } from "node:vm";
 import { validateRainbowArmor } from "./validate-rainbow-armor.mjs";
 import { validateSanshokuDango } from "./validate-sanshoku-dango.mjs";
 import { validateOtsukimi } from "./validate-otsukimi.mjs";
+import { validateFireBow } from "./validate-fire-bow.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const json = (path) => JSON.parse(readFileSync(resolve(root, path), "utf8"));
@@ -31,6 +32,7 @@ validateJsonTree("resource_pack");
 validateRainbowArmor(root);
 validateSanshokuDango(root);
 validateOtsukimi(root);
+validateFireBow(root);
 
 const bp = json("behavior_pack/manifest.json");
 const rp = json("resource_pack/manifest.json");
@@ -279,6 +281,7 @@ assert.deepEqual(recipeFiles, [
   "connectable_train_cart.json",
   "creepy_horse_eye.json",
   "decorate_trapdoor.json",
+  "fire_bow.json",
   "gizagiza_sword.json",
   "gold_shield.json",
   "noboru_netherite_axe.json",
@@ -647,6 +650,7 @@ runInNewContext(script.replace(/^import .*;\r?\n/gm, ""), {
   registerTairyokuKaifuku: () => {},
   registerSanshokuDango: () => {},
   registerOtsukimi: () => {},
+  registerFireBow: () => {},
   system: {
     beforeEvents: { startup: { subscribe: (callback) => callback({
       itemComponentRegistry: { registerCustomComponent: (id, component) => registeredComponents.set(id, component) },

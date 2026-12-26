@@ -22,6 +22,7 @@ Current feature specifications:
 | Air Sword | `bellity:air_sword` | Sword | Implemented; device verification pending | [air_sword.md](air_sword.md) |
 | Wind Sword | `bellity:wind_sword` | Sword | Implemented with user-supplied artwork; corrected movement confirmed by user; new image verification pending | [wind_sword.md](wind_sword.md) |
 | Osu Sword | `bellity:osu_sword` | Sword | Implemented with user-supplied artwork; corrected movement confirmed by user; new image verification pending | [osu_sword.md](osu_sword.md) |
+| Fire Bow | `bellity:fire_bow` | Bow | Blue-only burning appearance confirmed in Creative; detailed damage and parity checks pending | [fire_bow.md](fire_bow.md) |
 | Pallet | `bellity:pallet` | Use-activated item | Implemented; device verification pending | [pallet.md](pallet.md) |
 | Decorate Trapdoor | `bellity:decorate_trapdoor` | Placeable trapdoor | Implemented; device verification pending | [decorate_trapdoor.md](decorate_trapdoor.md) |
 | Gold Shield | `bellity:gold_shield` | Offhand item | Item, recipe, and model implemented; blocking TODO; device verification pending | [gold_shield.md](gold_shield.md) |
